@@ -1,6 +1,6 @@
 # anthropic-tools
 
-Tooling for working with the Anthropic API / Claude. (confirm/refine)
+Tooling for working with the Anthropic API / Claude.
 
 ## Claude Code setup
 

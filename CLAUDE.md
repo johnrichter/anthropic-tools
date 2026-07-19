@@ -1,6 +1,6 @@
 # anthropic-tools
 
-> **Purpose:** Tooling for working with the Anthropic API / Claude. (confirm/refine)
+> **Purpose:** Tooling for working with the Anthropic API / Claude.
 
 One of the sibling repos under `psa-platform`. Worked on directly — not through the PSA `workspace`. Outside `workspace`, Claude has no PSA identity; only the general conventions below apply.
 
