@@ -5,6 +5,8 @@ package config
 
 import (
 	"fmt"
+	"os"
+	"path/filepath"
 	"strings"
 	"time"
 
@@ -119,4 +121,84 @@ func flagProvider(flags *pflag.FlagSet, k *koanf.Koanf) *posflag.Posflag {
 	return posflag.ProviderWithFlag(flags, ".", k, func(f *pflag.Flag) (string, any) {
 		return strings.ReplaceAll(f.Name, "-", "_"), posflag.FlagVal(flags, f)
 	})
+}
+
+// DefaultPollInterval bounds how often watch scans the transcript root for
+// new or appended sessions.
+const DefaultPollInterval = 5 * time.Second
+
+// claudeHome resolves the directory Claude Code and this tool both use for
+// their own state, falling back to the working directory when the user's
+// home cannot be resolved (e.g. a minimal container) rather than failing
+// outright -- watch still runs, just rooted where it was invoked.
+func claudeHome() string {
+	home, err := os.UserHomeDir()
+	if err != nil || home == "" {
+		return ".claude"
+	}
+	return filepath.Join(home, ".claude")
+}
+
+// DefaultTranscriptsRoot is Claude Code's own canonical session-log root:
+// one subdirectory per project/workspace slug, one JSONL file per session.
+func DefaultTranscriptsRoot() string { return filepath.Join(claudeHome(), "projects") }
+
+// DefaultStorePath is the SQLite file watch writes cost events and its own
+// supplementary per-turn dimensions to.
+func DefaultStorePath() string { return filepath.Join(claudeHome(), "cost", "cost.db") }
+
+// DefaultPIDFile tracks the live watch daemon's process id, so start/stop/
+// status agree on a single running instance without a separate supervisor.
+func DefaultPIDFile() string { return filepath.Join(claudeHome(), "cost", "watch.pid") }
+
+// WatchSettings is one watch invocation's resolved configuration.
+type WatchSettings struct {
+	// TranscriptsRoot is the canonical Claude Code session-log root watch
+	// scans: <root>/<scope>/<sessionID>.jsonl, plus each session's
+	// subagents/agent-*.jsonl.
+	TranscriptsRoot string `koanf:"transcripts_root"`
+	// StorePath is the cost store watch writes to (opened by ai-shared-lib's
+	// cost package, plus watch's own supplementary dimensions table).
+	StorePath string `koanf:"store_path"`
+	// PIDFile tracks the running daemon's process id.
+	PIDFile string `koanf:"pid_file"`
+	// PollInterval bounds how often a running watch rescans for new or
+	// appended transcripts.
+	PollInterval time.Duration `koanf:"poll_interval"`
+}
+
+var watchDefaults = map[string]any{
+	"transcripts_root": DefaultTranscriptsRoot(),
+	"store_path":       DefaultStorePath(),
+	"pid_file":         DefaultPIDFile(),
+	"poll_interval":    DefaultPollInterval,
+}
+
+// LoadWatch resolves watch's settings the same way Load does for the
+// anthropic surface: ascending priority over defaults, configFile, the
+// ANTHROPIC_TOOLS_* environment, and finally flags.
+func LoadWatch(flags *pflag.FlagSet, configFile string) (*WatchSettings, error) {
+	k := koanf.New(".")
+	if err := load(k, confmap.Provider(watchDefaults, "."), nil, "defaults"); err != nil {
+		return nil, err
+	}
+	if configFile != "" {
+		if err := load(k, file.Provider(configFile), yaml.Parser(), configFile); err != nil {
+			return nil, err
+		}
+	}
+	if err := load(k, env.Provider(EnvPrefix, ".", envKey), nil, "environment"); err != nil {
+		return nil, err
+	}
+	if err := load(k, flagProvider(flags, k), nil, "flags"); err != nil {
+		return nil, err
+	}
+	var s WatchSettings
+	if err := k.Unmarshal("", &s); err != nil {
+		return nil, fmt.Errorf("config: unmarshal: %w", err)
+	}
+	if s.PollInterval <= 0 {
+		s.PollInterval = DefaultPollInterval
+	}
+	return &s, nil
 }
