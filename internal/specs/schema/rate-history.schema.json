@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/johnrichter/anthropic-tools/schemas/rate-history.schema.json",
+  "title": "Anthropic list-price rate history",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["entries"],
+  "properties": {
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["as_of", "source_url", "list"],
+        "properties": {
+          "as_of": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "source_url": { "type": "string", "format": "uri" },
+          "list": {
+            "type": "object",
+            "additionalProperties": { "$ref": "#/$defs/priceTable" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "priceTable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["input", "output", "cache_write_5m", "cache_write_1h", "cache_read"],
+      "properties": {
+        "input": { "type": ["number", "null"], "minimum": 0 },
+        "output": { "type": ["number", "null"], "minimum": 0 },
+        "cache_write_5m": { "type": ["number", "null"], "minimum": 0 },
+        "cache_write_1h": { "type": ["number", "null"], "minimum": 0 },
+        "cache_read": { "type": ["number", "null"], "minimum": 0 }
+      }
+    }
+  }
+}
