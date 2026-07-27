@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/johnrichter/anthropic-tools/schemas/specs-document.schema.json",
+  "title": "Anthropic specs/pricing document",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["as_of", "source", "batch_discount", "model", "missing"],
+  "properties": {
+    "as_of": { "type": "string", "format": "date-time" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pricing_url", "overview_url", "caching_url", "batch_url"],
+      "properties": {
+        "pricing_url": { "type": "string", "format": "uri" },
+        "overview_url": { "type": "string", "format": "uri" },
+        "caching_url": { "type": "string", "format": "uri" },
+        "batch_url": { "type": "string", "format": "uri" }
+      }
+    },
+    "batch_discount": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/modelEntry" }
+    },
+    "missing": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "priceTable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["input", "output", "cache_write_5m", "cache_write_1h", "cache_read"],
+      "properties": {
+        "input": { "type": ["number", "null"], "minimum": 0 },
+        "output": { "type": ["number", "null"], "minimum": 0 },
+        "cache_write_5m": { "type": ["number", "null"], "minimum": 0 },
+        "cache_write_1h": { "type": ["number", "null"], "minimum": 0 },
+        "cache_read": { "type": ["number", "null"], "minimum": 0 }
+      }
+    },
+    "modelEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["display_name", "id_confirmed", "min_cacheable_prefix", "price", "missing"],
+      "properties": {
+        "display_name": { "type": "string", "minLength": 1 },
+        "id_confirmed": { "type": "boolean" },
+        "min_cacheable_prefix": { "type": ["integer", "null"], "minimum": 0 },
+        "price": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["list", "contract"],
+          "properties": {
+            "list": { "$ref": "#/$defs/priceTable" },
+            "contract": {
+              "anyOf": [{ "$ref": "#/$defs/priceTable" }, { "type": "null" }]
+            }
+          }
+        },
+        "missing": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}
