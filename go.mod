@@ -3,10 +3,12 @@ module github.com/johnrichter/anthropic-tools
 go 1.26
 
 require (
+	github.com/johnrichter/claude-shared-tooling/go/characterize v0.0.0
 	github.com/johnrichter/claude-shared-tooling/go/clikit v0.0.0
 	github.com/johnrichter/claude-shared-tooling/go/cost v0.0.0
 	github.com/johnrichter/claude-shared-tooling/go/fsx v0.0.0
 	github.com/johnrichter/claude-shared-tooling/go/schema v0.0.0
+	github.com/johnrichter/claude-shared-tooling/go/sysops v0.0.0
 	github.com/johnrichter/claude-shared-tooling/go/transcript v0.0.0
 	github.com/johnrichter/claude-shared-tooling/go/webfetch v0.0.0
 	github.com/knadh/koanf/parsers/yaml v1.1.0
@@ -56,7 +58,11 @@ require (
 // requires at them. A replace directive is only honored in the MAIN module's
 // own go.mod, so the full transitive closure is replaced here, including
 // modules this CLI never imports directly.
+replace github.com/johnrichter/claude-shared-tooling/go/characterize => ../ai-shared-lib/go/characterize
+
 replace github.com/johnrichter/claude-shared-tooling/go/clikit => ../ai-shared-lib/go/clikit
+
+replace github.com/johnrichter/claude-shared-tooling/go/sysops => ../ai-shared-lib/go/sysops
 
 replace github.com/johnrichter/claude-shared-tooling/go/fsx => ../ai-shared-lib/go/fsx
 
