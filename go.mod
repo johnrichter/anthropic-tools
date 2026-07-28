@@ -6,6 +6,7 @@ require (
 	github.com/johnrichter/claude-shared-tooling/go/adoption v0.0.0
 	github.com/johnrichter/claude-shared-tooling/go/characterize v0.0.0
 	github.com/johnrichter/claude-shared-tooling/go/clikit v0.0.0
+	github.com/johnrichter/claude-shared-tooling/go/compliance v0.0.0
 	github.com/johnrichter/claude-shared-tooling/go/cost v0.0.0
 	github.com/johnrichter/claude-shared-tooling/go/fsx v0.0.0
 	github.com/johnrichter/claude-shared-tooling/go/plugin-behavioral v0.0.0
@@ -71,6 +72,8 @@ replace github.com/johnrichter/claude-shared-tooling/go/adoption => ../ai-shared
 replace github.com/johnrichter/claude-shared-tooling/go/plugin-behavioral => ../ai-shared-lib/go/plugin-behavioral
 
 replace github.com/johnrichter/claude-shared-tooling/go/gate => ../ai-shared-lib/go/gate
+
+replace github.com/johnrichter/claude-shared-tooling/go/compliance => ../ai-shared-lib/go/compliance
 
 replace github.com/johnrichter/claude-shared-tooling/go/clikit => ../ai-shared-lib/go/clikit
 
