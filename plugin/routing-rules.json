@@ -1,0 +1,70 @@
+{
+  "operations": [
+    {
+      "name": "specs-fetch",
+      "cli": {
+        "invocation_prefix": "anthropic specs fetch",
+        "bin_name": "anthropic",
+        "bin_env": "ANTHROPIC_TOOLS_BIN",
+        "usage_hint": "anthropic specs fetch"
+      },
+      "raw": {
+        "tool_name": "Bash",
+        "command_prefixes": [
+          "curl https://platform.claude.com/docs/en/about-claude/pricing",
+          "curl -s https://platform.claude.com/docs/en/about-claude/pricing",
+          "wget https://platform.claude.com/docs/en/about-claude/pricing"
+        ]
+      }
+    },
+    {
+      "name": "news-discover",
+      "cli": {
+        "invocation_prefix": "anthropic news discover",
+        "bin_name": "anthropic",
+        "bin_env": "ANTHROPIC_TOOLS_BIN",
+        "usage_hint": "anthropic news discover --feed-url https://www.anthropic.com/rss.xml"
+      },
+      "raw": {
+        "tool_name": "Bash",
+        "command_prefixes": [
+          "curl https://www.anthropic.com/rss.xml",
+          "curl -s https://www.anthropic.com/rss.xml",
+          "curl https://www.anthropic.com/sitemap.xml"
+        ]
+      }
+    },
+    {
+      "name": "news-extract",
+      "cli": {
+        "invocation_prefix": "anthropic news extract",
+        "bin_name": "anthropic",
+        "bin_env": "ANTHROPIC_TOOLS_BIN",
+        "usage_hint": "anthropic news extract <url>..."
+      },
+      "raw": {
+        "tool_name": "Bash",
+        "command_prefixes": [
+          "curl https://www.anthropic.com/news/some-post",
+          "curl -s https://www.anthropic.com/news/some-post"
+        ]
+      }
+    },
+    {
+      "name": "watch-status",
+      "cli": {
+        "invocation_prefix": "watch status",
+        "bin_name": "watch",
+        "bin_env": "ANTHROPIC_TOOLS_WATCH_BIN",
+        "usage_hint": "watch status"
+      },
+      "raw": {
+        "tool_name": "Bash",
+        "command_prefixes": [
+          "ps aux | grep watch",
+          "cat ~/.claude/cost/watch.pid"
+        ]
+      }
+    }
+  ]
+}
