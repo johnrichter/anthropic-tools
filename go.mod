@@ -7,6 +7,7 @@ require (
 	github.com/johnrichter/claude-shared-tooling/go/clikit v0.0.0
 	github.com/johnrichter/claude-shared-tooling/go/cost v0.0.0
 	github.com/johnrichter/claude-shared-tooling/go/fsx v0.0.0
+	github.com/johnrichter/claude-shared-tooling/go/plugin-conform v0.0.0
 	github.com/johnrichter/claude-shared-tooling/go/schema v0.0.0
 	github.com/johnrichter/claude-shared-tooling/go/sysops v0.0.0
 	github.com/johnrichter/claude-shared-tooling/go/transcript v0.0.0
@@ -46,6 +47,7 @@ require (
 	go.yaml.in/yaml/v3 v3.0.4 // indirect
 	golang.org/x/sys v0.47.0 // indirect
 	golang.org/x/text v0.40.0 // indirect
+	gopkg.in/yaml.v3 v3.0.1 // indirect
 	modernc.org/libc v1.74.1 // indirect
 	modernc.org/mathutil v1.7.1 // indirect
 	modernc.org/memory v1.11.0 // indirect
@@ -67,6 +69,8 @@ replace github.com/johnrichter/claude-shared-tooling/go/sysops => ../ai-shared-l
 replace github.com/johnrichter/claude-shared-tooling/go/fsx => ../ai-shared-lib/go/fsx
 
 replace github.com/johnrichter/claude-shared-tooling/go/schema => ../ai-shared-lib/go/schema
+
+replace github.com/johnrichter/claude-shared-tooling/go/plugin-conform => ../ai-shared-lib/go/plugin-conform
 
 replace github.com/johnrichter/claude-shared-tooling/go/webfetch => ../ai-shared-lib/go/webfetch
 
