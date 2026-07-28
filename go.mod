@@ -7,6 +7,7 @@ require (
 	github.com/johnrichter/claude-shared-tooling/go/clikit v0.0.0
 	github.com/johnrichter/claude-shared-tooling/go/cost v0.0.0
 	github.com/johnrichter/claude-shared-tooling/go/fsx v0.0.0
+	github.com/johnrichter/claude-shared-tooling/go/plugin-behavioral v0.0.0
 	github.com/johnrichter/claude-shared-tooling/go/plugin-conform v0.0.0
 	github.com/johnrichter/claude-shared-tooling/go/schema v0.0.0
 	github.com/johnrichter/claude-shared-tooling/go/sysops v0.0.0
@@ -33,6 +34,8 @@ require (
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/gowebpki/jcs v1.0.1 // indirect
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
+	github.com/johnrichter/claude-shared-tooling/go/adoption v0.0.0 // indirect
+	github.com/johnrichter/claude-shared-tooling/go/gate v0.0.0 // indirect
 	github.com/johnrichter/claude-shared-tooling/go/logkit v0.0.0 // indirect
 	github.com/johnrichter/claude-shared-tooling/go/roster v0.0.0 // indirect
 	github.com/knadh/koanf/maps v0.1.2 // indirect
@@ -61,6 +64,12 @@ require (
 // own go.mod, so the full transitive closure is replaced here, including
 // modules this CLI never imports directly.
 replace github.com/johnrichter/claude-shared-tooling/go/characterize => ../ai-shared-lib/go/characterize
+
+replace github.com/johnrichter/claude-shared-tooling/go/adoption => ../ai-shared-lib/go/adoption
+
+replace github.com/johnrichter/claude-shared-tooling/go/plugin-behavioral => ../ai-shared-lib/go/plugin-behavioral
+
+replace github.com/johnrichter/claude-shared-tooling/go/gate => ../ai-shared-lib/go/gate
 
 replace github.com/johnrichter/claude-shared-tooling/go/clikit => ../ai-shared-lib/go/clikit
 
