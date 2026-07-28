@@ -1,0 +1,8 @@
+{
+    "name": "anthropic-tools",
+    "description": "Forces Claude toward anthropic-tools (Anthropic specs/pricing/news, the session cost-watcher) instead of the raw curl/ps calls it supersedes, provisions the Anthropic surface, cost-watcher, and 3-phase plugin-validation binaries (validate-conform/validate-behavioral/validate-characterize) on session start.",
+    "author": {
+        "name": "John Richter"
+    },
+    "version": "0.1.0"
+}
