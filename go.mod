@@ -3,7 +3,6 @@ module github.com/johnrichter/anthropic-tools
 go 1.26
 
 require (
-	github.com/johnrichter/claude-shared-tooling/go/adoption v0.1.0
 	github.com/johnrichter/claude-shared-tooling/go/characterize v0.1.0
 	github.com/johnrichter/claude-shared-tooling/go/clikit v0.1.0
 	github.com/johnrichter/claude-shared-tooling/go/compliance v0.1.0
@@ -15,7 +14,6 @@ require (
 	github.com/johnrichter/claude-shared-tooling/go/sysops v0.1.0
 	github.com/johnrichter/claude-shared-tooling/go/transcript v0.1.0
 	github.com/johnrichter/claude-shared-tooling/go/webfetch v0.1.0
-	github.com/johnrichter/claude-shared-tooling/plugin-foundation v0.1.0
 	github.com/knadh/koanf/parsers/yaml v1.1.0
 	github.com/knadh/koanf/providers/confmap v1.0.0
 	github.com/knadh/koanf/providers/env v1.1.0
@@ -37,6 +35,7 @@ require (
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/gowebpki/jcs v1.0.1 // indirect
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
+	github.com/johnrichter/claude-shared-tooling/go/adoption v0.1.0 // indirect
 	github.com/johnrichter/claude-shared-tooling/go/gate v0.1.0 // indirect
 	github.com/johnrichter/claude-shared-tooling/go/logkit v0.1.0 // indirect
 	github.com/johnrichter/claude-shared-tooling/go/roster v0.1.0 // indirect
