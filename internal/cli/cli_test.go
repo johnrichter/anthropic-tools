@@ -67,7 +67,7 @@ func fixtureServer(t *testing.T, override map[string]string) *httptest.Server {
 				http.NotFound(w, r)
 				return
 			}
-			w.Write(raw)
+			_, _ = w.Write(raw)
 		})
 	}
 	srv := httptest.NewServer(mux)
@@ -454,7 +454,7 @@ func TestNewsDiscover_Feed_Success(t *testing.T) {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/rss.xml", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/rss+xml")
-		w.Write([]byte(`<?xml version="1.0"?><rss version="2.0"><channel>
+		_, _ = w.Write([]byte(`<?xml version="1.0"?><rss version="2.0"><channel>
 <item><title>Claude update</title><link>https://www.anthropic.com/news/claude-update</link><pubDate>Mon, 27 Jul 2026 00:00:00 GMT</pubDate></item>
 </channel></rss>`))
 	})
@@ -475,7 +475,7 @@ func TestNewsDiscover_Feed_Success(t *testing.T) {
 func TestNewsExtract_MixedSuccessAndFailure_IsCaveats(t *testing.T) {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/good", func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte(`<html><head><title>Good Post</title></head><body></body></html>`))
+		_, _ = w.Write([]byte(`<html><head><title>Good Post</title></head><body></body></html>`))
 	})
 	mux.HandleFunc("/bad", func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusInternalServerError) })
 	srv := httptest.NewServer(mux)

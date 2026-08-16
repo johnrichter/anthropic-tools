@@ -19,7 +19,7 @@ func fixtureServer(t *testing.T) *httptest.Server {
 			if err != nil {
 				t.Fatalf("read fixture %s: %v", file, err)
 			}
-			w.Write(raw)
+			_, _ = w.Write(raw)
 		})
 	}
 	serve("/pricing", "testdata/pricing.html")

@@ -12,7 +12,7 @@ import (
 func TestExtract_OneURLFailureDoesNotStopOthers(t *testing.T) {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/good", func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte(`<html><head><title>Good</title></head><body></body></html>`))
+		_, _ = w.Write([]byte(`<html><head><title>Good</title></head><body></body></html>`))
 	})
 	mux.HandleFunc("/bad", func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusInternalServerError) })
 	srv := httptest.NewServer(mux)
