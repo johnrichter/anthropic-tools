@@ -87,7 +87,7 @@ func TestRunOnce_IngestsFullAttributeSet(t *testing.T) {
 	if err != nil {
 		t.Fatalf("cost.Open (read side): %v", err)
 	}
-	defer store.Close()
+	defer func() { _ = store.Close() }()
 
 	// The malformed line parses to no JSON at all, so it carries no session id -- query the
 	// whole store (scoped to this test's own fixture-only store-path) rather than by session.
@@ -193,7 +193,7 @@ func TestRunOnce_ResumableWatermark(t *testing.T) {
 	if _, err := f.WriteString(appended); err != nil {
 		t.Fatalf("append line: %v", err)
 	}
-	f.Close()
+	_ = f.Close()
 
 	third, err := RunOnce(cfg)
 	if err != nil {
@@ -207,7 +207,7 @@ func TestRunOnce_ResumableWatermark(t *testing.T) {
 	if err != nil {
 		t.Fatalf("cost.Open: %v", err)
 	}
-	defer store.Close()
+	defer func() { _ = store.Close() }()
 	events, err := store.Query(cost.QueryFilter{TranscriptPath: mustAbs(t, mainPath)})
 	if err != nil {
 		// TranscriptPath as stored may not be absolute depending on how it was opened; fall
@@ -243,7 +243,7 @@ func TestRunOnce_PriceSnapshotImmutable(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Query (before): %v", err)
 	}
-	store.Close()
+	_ = store.Close()
 
 	if _, err := RunOnce(cfg); err != nil {
 		t.Fatalf("RunOnce (second pass): %v", err)
@@ -252,7 +252,7 @@ func TestRunOnce_PriceSnapshotImmutable(t *testing.T) {
 	if err != nil {
 		t.Fatalf("cost.Open: %v", err)
 	}
-	defer store2.Close()
+	defer func() { _ = store2.Close() }()
 	after, err := store2.Query(cost.QueryFilter{Session: "sess-t1"})
 	if err != nil {
 		t.Fatalf("Query (after): %v", err)
@@ -284,7 +284,7 @@ func TestOpenLedger_CreatesMissingStoreDirectory(t *testing.T) {
 	if err != nil {
 		t.Fatalf("OpenLedger against a missing parent directory: %v", err)
 	}
-	defer ledger.Close()
+	defer func() { _ = ledger.Close() }()
 
 	if _, err := os.Stat(storePath); err != nil {
 		t.Fatalf("expected store file to exist after OpenLedger: %v", err)
@@ -327,7 +327,7 @@ func TestRunOnce_UnknownModelDoesNotAbortWholeScan(t *testing.T) {
 	if err != nil {
 		t.Fatalf("cost.Open: %v", err)
 	}
-	defer store.Close()
+	defer func() { _ = store.Close() }()
 	goodEvents, err := store.Query(cost.QueryFilter{Session: "sess-good"})
 	if err != nil {
 		t.Fatalf("Query sess-good: %v", err)
@@ -394,7 +394,7 @@ func assertDimsRecorded(t *testing.T, storePath, mainPath string) {
 	if err != nil {
 		t.Fatalf("open dims db: %v", err)
 	}
-	defer db.Close()
+	defer func() { _ = db.Close() }()
 
 	rows, err := db.Query(
 		`SELECT line_no, service_tier, duration_ms, skill FROM watcher_dim_events WHERE transcript_path = ? ORDER BY line_no`,
@@ -403,7 +403,7 @@ func assertDimsRecorded(t *testing.T, storePath, mainPath string) {
 	if err != nil {
 		t.Fatalf("query watcher_dim_events: %v", err)
 	}
-	defer rows.Close()
+	defer func() { _ = rows.Close() }()
 
 	type row struct {
 		lineNo      int
@@ -479,7 +479,7 @@ func TestRunOnce_BlankLinesKeepDimsAndCostLineNumbersAligned(t *testing.T) {
 	if err != nil {
 		t.Fatalf("cost.Open: %v", err)
 	}
-	defer store.Close()
+	defer func() { _ = store.Close() }()
 	events, err := store.Query(cost.QueryFilter{Session: "sess-blank"})
 	if err != nil {
 		t.Fatalf("Query: %v", err)
@@ -498,7 +498,7 @@ func TestRunOnce_BlankLinesKeepDimsAndCostLineNumbersAligned(t *testing.T) {
 	if err != nil {
 		t.Fatalf("open dims db: %v", err)
 	}
-	defer db.Close()
+	defer func() { _ = db.Close() }()
 	var tier string
 	if err := db.QueryRow(
 		`SELECT service_tier FROM watcher_dim_events WHERE transcript_path = ? AND line_no = ?`,

@@ -70,7 +70,7 @@ func mustParseFixture(t *testing.T, path string) *html.Node {
 	if err != nil {
 		t.Fatalf("open %s: %v", path, err)
 	}
-	defer f.Close()
+	defer func() { _ = f.Close() }()
 	root, err := html.Parse(f)
 	if err != nil {
 		t.Fatalf("parse %s: %v", path, err)

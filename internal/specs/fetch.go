@@ -79,12 +79,7 @@ func (f *Fetcher) Fetch(ctx context.Context, opts Options) (*Document, error) {
 
 	doc := newDocument()
 	doc.AsOf = f.now().UTC()
-	doc.Source = Source{
-		PricingURL:  opts.PricingURL,
-		OverviewURL: opts.OverviewURL,
-		CachingURL:  opts.CachingURL,
-		BatchURL:    opts.BatchURL,
-	}
+	doc.Source = Source(opts)
 
 	confirmedIDs := parseConfirmedIDs(overviewPage)
 	minPrefixes := parseMinCacheablePrefixes(cachingPage)
@@ -139,7 +134,7 @@ func (f *Fetcher) get(ctx context.Context, url string) (*html.Node, error) {
 	if err != nil {
 		return nil, err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode != http.StatusOK {
 		return nil, &HTTPStatusError{URL: url, StatusCode: resp.StatusCode}
 	}

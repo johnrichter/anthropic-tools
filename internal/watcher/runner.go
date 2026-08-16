@@ -39,7 +39,7 @@ func RunOnce(cfg Config) (Summary, error) {
 	if err != nil {
 		return Summary{}, err
 	}
-	defer ledger.Close()
+	defer func() { _ = ledger.Close() }()
 
 	mains, err := discoverMainTranscripts(cfg.TranscriptsRoot)
 	if err != nil {

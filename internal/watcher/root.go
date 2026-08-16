@@ -127,15 +127,6 @@ func fail(cmd *cobra.Command, subsystem string, err error) error {
 	return finish(cmd, result)
 }
 
-// usage emits the record for an invocation this command rejects outright.
-func usage(cmd *cobra.Command, subsystem, message string) error {
-	result, buildErr := cliout.WatchUsage(commandPath(cmd), subsystem, message)
-	if buildErr != nil {
-		return buildErr
-	}
-	return finish(cmd, result)
-}
-
 // emitUsageError handles an error cobra raised before any subcommand ran.
 func emitUsageError(cmd *cobra.Command, err error) int {
 	diag, buildErr := clikit.NewError(

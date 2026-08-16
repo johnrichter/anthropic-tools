@@ -27,16 +27,16 @@ func collisionFixtureServer(t *testing.T) *httptest.Server {
 	t.Helper()
 	mux := http.NewServeMux()
 	mux.HandleFunc("/pricing", func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte(collisionPricingHTML))
+		_, _ = w.Write([]byte(collisionPricingHTML))
 	})
 	mux.HandleFunc("/overview", func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte(emptyPageHTML))
+		_, _ = w.Write([]byte(emptyPageHTML))
 	})
 	mux.HandleFunc("/caching", func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte(emptyPageHTML))
+		_, _ = w.Write([]byte(emptyPageHTML))
 	})
 	mux.HandleFunc("/batch", func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte(emptyPageHTML))
+		_, _ = w.Write([]byte(emptyPageHTML))
 	})
 	srv := httptest.NewServer(mux)
 	t.Cleanup(srv.Close)

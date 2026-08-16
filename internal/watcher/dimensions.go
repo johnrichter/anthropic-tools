@@ -57,7 +57,7 @@ func openDimsDB(path string) (*sql.DB, error) {
 		return nil, fmt.Errorf("watcher: open dimensions store %s: %w", path, err)
 	}
 	if _, err := db.Exec(dimsSchemaDDL); err != nil {
-		db.Close()
+		_ = db.Close()
 		return nil, fmt.Errorf("watcher: migrate dimensions store %s: %w", path, err)
 	}
 	return db, nil
@@ -177,7 +177,7 @@ func recordDimensions(db *sql.DB, path string) (dimsResult, error) {
 	if err != nil {
 		return dimsResult{}, fmt.Errorf("watcher: open %s: %w", path, err)
 	}
-	defer f.Close()
+	defer func() { _ = f.Close() }()
 
 	tx, err := db.Begin()
 	if err != nil {

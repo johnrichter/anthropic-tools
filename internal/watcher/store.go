@@ -36,7 +36,7 @@ func OpenLedger(path string) (*Ledger, error) {
 	}
 	dims, err := openDimsDB(path)
 	if err != nil {
-		costStore.Close()
+		_ = costStore.Close()
 		return nil, err
 	}
 	return &Ledger{cost: costStore, dims: dims}, nil
